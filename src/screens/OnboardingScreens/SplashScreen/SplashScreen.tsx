@@ -1,5 +1,6 @@
 import React, {useContext} from 'react';
 import {View} from 'react-native';
+import {Text} from 'react-native-paper';
 import {useNavigation} from '@react-navigation/native';
 
 import {SplashMark} from '../../../assets/onboarding/illustrations';
@@ -36,6 +37,7 @@ export const SplashScreen: React.FC = () => {
         accessibilityLabel={l10n.onboarding.splash.brand}
         accessibilityRole="image"
       />
+      <Text style={styles.credit}>{l10n.onboarding.splash.credit}</Text>
     </View>
   );
 };

@@ -11,4 +11,9 @@ export const createStyles = (theme: Theme) =>
       alignItems: 'center',
       justifyContent: 'center',
     },
+    credit: {
+      ...theme.typography.bodyM,
+      color: theme.colors.onSurfaceVariant,
+      marginTop: theme.spacing.s,
+    },
   });

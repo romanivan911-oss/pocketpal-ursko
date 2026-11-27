@@ -1,5 +1,9 @@
 import React from 'react';
 import {observer} from 'mobx-react';
+import {View} from 'react-native';
+import {Text} from 'react-native-paper';
+
+import {useTheme} from '../../hooks';
 
 import {Screen1Hero} from '../../assets/onboarding/illustrations';
 import {OnboardingScaffold} from './components/OnboardingScaffold';
@@ -11,11 +15,23 @@ import {useOnboardingHandlers} from './useOnboardingHandlers';
 
 export const Onboarding1Screen: React.FC = observer(() => {
   const {l10n, next} = useOnboardingHandlers(1);
+  const theme = useTheme();
   const t = l10n.onboarding;
   return (
     <OnboardingScaffold
       step={1}
-      illustration={<Screen1Hero width={112} height={112} />}
+      illustration={
+        <View style={{alignItems: 'center', gap: theme.spacing.s}}>
+          <Screen1Hero width={112} height={112} />
+          <Text
+            style={[
+              theme.typography.bodyM,
+              {color: theme.colors.onSurfaceVariant},
+            ]}>
+            {t.splash.credit}
+          </Text>
+        </View>
+      }
       content={
         <OnboardingContent
           eyebrow={t.screen1.eyebrow}

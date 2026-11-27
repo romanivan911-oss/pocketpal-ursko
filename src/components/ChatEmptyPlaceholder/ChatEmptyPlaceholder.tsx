@@ -1,5 +1,5 @@
-import React, {useContext} from 'react';
-import {Image, View} from 'react-native';
+import React, {useContext, useState} from 'react';
+import {Image, Modal, View} from 'react-native';
 import {Button, Text} from 'react-native-paper';
 import {observer} from 'mobx-react';
 
@@ -9,6 +9,7 @@ import {modelStore, palStore} from '../../store';
 import {useNavigation} from '@react-navigation/native';
 import {NavigationProp} from '@react-navigation/native';
 import {L10nContext} from '../../utils';
+import {WhatsNewScreen} from '../../screens/OnboardingScreens/WhatsNewScreen';
 
 interface ChatEmptyPlaceholderProps {
   onSelectModel: () => void;
@@ -21,6 +22,7 @@ export const ChatEmptyPlaceholder = observer(
     const navigation = useNavigation<NavigationProp<any>>();
     const l10n = useContext(L10nContext);
     const styles = createStyles({theme});
+    const [helpVisible, setHelpVisible] = useState(false);
 
     const hasAvailableModels = modelStore.availableModels.length > 0;
     const hasActiveModel = modelStore.activeModelId !== undefined;
@@ -105,6 +107,16 @@ export const ChatEmptyPlaceholder = observer(
               : buttonText}
           </Button>
         ) : null}
+        <Text style={styles.credit}>{l10n.onboarding.splash.credit}</Text>
+        <Button mode="text" onPress={() => setHelpVisible(true)}>
+          {l10n.onboarding.whatsNew.openLink}
+        </Button>
+        <Modal
+          visible={helpVisible}
+          animationType="slide"
+          onRequestClose={() => setHelpVisible(false)}>
+          <WhatsNewScreen onClose={() => setHelpVisible(false)} />
+        </Modal>
       </View>
     );
   },

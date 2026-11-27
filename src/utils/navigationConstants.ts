@@ -31,5 +31,6 @@ export const ROUTES = {
     STEP_4: 'Onboarding4',
     STEP_5: 'Onboarding5',
     STEP_6: 'Onboarding6',
+    WHATS_NEW: 'OnboardingWhatsNew',
   } as const,
 } as const;

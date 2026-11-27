@@ -24,6 +24,11 @@ export const createStyles = ({theme}: {theme: Theme}) =>
     button: {
       minWidth: 200,
     },
+    credit: {
+      color: theme.colors.onSurfaceVariant,
+      textAlign: 'center',
+      ...theme.fonts.bodyMedium,
+    },
     logo: {
       width: 112,
       height: 112,

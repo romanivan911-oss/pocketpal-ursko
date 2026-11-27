@@ -965,14 +965,17 @@
         "calculate": "Math expressions",
         "datetime": "Date & time",
         "web_search": "Web search",
-        "read_url": "Read web page"
+        "read_url": "Read web page",
+        "memory": "Memory",
+	"journal": "Journal"
       },
       "talentDescriptions": {
         "render_html": "Render HTML documents inline in chat",
         "calculate": "Evaluate mathematical expressions",
         "datetime": "Get the current date and time",
         "web_search": "Search the internet for current information (requires API key in Settings)",
-        "read_url": "Read the full content of a web page (requires API key in Settings)"
+        "read_url": "Read the full content of a web page (requires API key in Settings)",
+        "memory": "Remember notes for this Pal across chats","journal": "Dated archive log, searched only on request"
       },
       "greeting": {
         "sectionLabel": "Greeting",
@@ -1767,8 +1770,36 @@
     "skip": "Skip",
     "skipForNow": "Skip for now",
     "splash": {
-      "brand": "PocketPal"
+      "brand": "PocketPal",
+	"credit": "редакция УРСко"
     },
+  "whatsNew": {
+    "openLink": "What's new",
+    "title": "What's new",
+    "done": "Got it",
+    "items": [
+      {
+        "heading": "Pal memory",
+        "body": "Each pal keeps its own notes. Say \"remember that I prefer short answers\" and the pal saves it. Ask \"what do you remember about me?\" to read the notes back."
+      },
+      {
+        "heading": "Journal",
+        "body": "A dated log for each pal. Say \"log: call the dentist by June 20\" to add an entry. Ask \"what did I log about the dentist?\" to search. Only matching entries are loaded, newest first, up to 5."
+      },
+      {
+        "heading": "Internet search",
+        "body": "Turn it on in Settings → Internet Search: give consent and pick You.com (no key needed, about 100 searches a day). Then enable the Web search and Read web page skills for a pal. Pages open only from sites you name or from search results."
+      },
+      {
+        "heading": "Shorter context",
+        "body": "A pal sees only your last 2 messages, so replies start faster. Save important facts to memory so they are not lost."
+      },
+      {
+        "heading": "Skills",
+        "body": "Calculator, date and time, and HTML preview. Turn them on for each pal separately in its skills list."
+      }
+    ]
+  },
     "screen1": {
       "title": "Meet your pals.",
       "titleAccent": "pals.",

@@ -1,5 +1,7 @@
 import React from 'react';
 import {observer} from 'mobx-react';
+import {useNavigation} from '@react-navigation/native';
+import {Button} from 'react-native-paper';
 
 import {OnboardingScaffold} from './components/OnboardingScaffold';
 import {OnboardingBottomBar} from './components/OnboardingBottomBar';
@@ -8,9 +10,11 @@ import {ItalicAccentTitle} from './components/ItalicAccentTitle';
 import {HighlightText} from './components/HighlightText';
 import {PhoneWithPals} from './illustrations/PhoneWithPals';
 import {useOnboardingHandlers} from './useOnboardingHandlers';
+import {ROUTES} from '../../utils/navigationConstants';
 
 export const Onboarding2Screen: React.FC = observer(() => {
   const {l10n, next, goBack} = useOnboardingHandlers(2);
+  const navigation = useNavigation<any>();
   const t = l10n.onboarding;
   return (
     <OnboardingScaffold
@@ -26,10 +30,17 @@ export const Onboarding2Screen: React.FC = observer(() => {
             />
           }
           body={
-            <HighlightText
-              body={t.screen2.body}
-              phrases={[t.screen2.highlight]}
-            />
+            <>
+              <HighlightText
+                body={t.screen2.body}
+                phrases={[t.screen2.highlight]}
+              />
+              <Button
+                mode="text"
+                onPress={() => navigation.navigate(ROUTES.ONBOARDING.WHATS_NEW)}>
+                {t.whatsNew.openLink}
+              </Button>
+            </>
           }
         />
       }
