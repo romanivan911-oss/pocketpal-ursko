@@ -140,6 +140,7 @@ async function executeOne(
   allowedTalentNames: string[],
   talentLookup: (name: string) => ReturnType<AgentRunOptions['talentLookup']>,
   signal?: AbortSignal,
+  palId?: string,
 ): Promise<AgentToolOutcome> {
   const fnName = call.function?.name ?? '';
   const callId = call.id;
@@ -182,8 +183,8 @@ async function executeOne(
 
   try {
     const toolResult = await (signal
-      ? handler.execute(parsedArgs, {signal})
-      : handler.execute(parsedArgs));
+      ? handler.execute(parsedArgs, {signal, palId})
+      : handler.execute(parsedArgs, {palId}));
     return {
       callId,
       toolName: fnName,
@@ -266,6 +267,7 @@ export async function* runAgent(
     messageId,
     maxTurns = DEFAULT_MAX_TURNS,
     signal,
+    palId,
   } = options;
 
   yield {type: 'run_started', messageId};
@@ -492,6 +494,7 @@ export async function* runAgent(
             allowedTalentNames,
             talentLookup,
             toolSignal,
+            palId,
           );
           next += 1;
           running += 1;

@@ -1698,7 +1698,7 @@ describe('runAgent', () => {
         name: 'probe',
         execute: (_args, ctx) =>
           new Promise<TalentResult>(resolve => {
-            signals.push(ctx!.signal);
+            signals.push(ctx!.signal!);
             releases.push(() => resolve({type: 'text', summary: 'ok'}));
           }),
         toToolDefinition: () => ({

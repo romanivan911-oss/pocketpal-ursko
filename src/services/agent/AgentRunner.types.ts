@@ -110,6 +110,7 @@ export interface AgentRunOptions {
   /** Pre-created message id for this run. The runner uses it only for
    * `run_started`; it does NOT touch any store. */
   messageId: string;
+  palId?: string;
   maxTurns?: number;
   signal?: AbortSignal;
 }

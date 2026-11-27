@@ -47,10 +47,12 @@ export interface SystemPromptContext {
   /** Talents active for this request, so a fragment references a sibling tool
    *  (e.g. web_search → read_url) only when it is actually enabled. */
   activeTalents: ReadonlySet<string>;
+  palId?: string;
 }
 
 export interface TalentExecuteContext {
-  signal: AbortSignal;
+  signal?: AbortSignal;
+  palId?: string;
 }
 
 export interface TalentEngine {

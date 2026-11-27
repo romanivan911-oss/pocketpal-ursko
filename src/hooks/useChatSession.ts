@@ -84,6 +84,7 @@ const prepareCompletion = async ({
   l10n,
   currentMessages,
   spoken,
+  palId,
 }: {
   imageUris: string[];
   message: MessageType.PartialText;
@@ -95,6 +96,7 @@ const prepareCompletion = async ({
   l10n: any;
   currentMessages: MessageType.Any[];
   spoken: boolean;
+  palId?: string;
 }) => {
   const sessionCompletionSettings =
     await chatSessionStore.getCurrentCompletionSettings();
@@ -136,7 +138,16 @@ const prepareCompletion = async ({
   let chatMessages = convertToChatMessages(
     currentMessages.filter(msg => msg.type !== 'image'),
     isMultimodalEnabled,
-  );
+  );   const CONTEXT_USER_TURNS = 2;
+  const userTurnStarts = chatMessages
+    .map((msg, idx) => (msg.role === 'user' ? idx : -1))
+    .filter(idx => idx >= 0);
+  if (userTurnStarts.length > CONTEXT_USER_TURNS) {
+    chatMessages = chatMessages.slice(
+      userTurnStarts[userTurnStarts.length - CONTEXT_USER_TURNS],
+    );
+  }
+
 
   // Strip thinking parts from assistant context if the user opted out.
   const includeThinkingInContext =
@@ -162,6 +173,7 @@ const prepareCompletion = async ({
   const systemPromptFragments = collectSystemPromptFragments(sessionToolNames, {
     now: new Date(),
     maxToolTurns: DEFAULT_MAX_TURNS,
+    palId,
   });
 
   const messages = assembleMessages(systemMessages, systemPromptFragments, [
@@ -827,6 +839,7 @@ export const useChatSession = (
       l10n,
       currentMessages,
       spoken: !!opts.spoken,
+      palId: pal?.id,
     });
 
     currentMessageInfo.current = messageInfo;
@@ -895,6 +908,7 @@ export const useChatSession = (
         triggerMarkers,
         messageId: messageInfo.id,
         signal: lease.signal,
+        palId: pal?.id,
       });
 
       // The chunk-cycle would otherwise run entirely via microtask
