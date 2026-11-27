@@ -182,9 +182,14 @@ async function executeOne(
   }
 
   try {
-    const toolResult = await (signal
-      ? handler.execute(parsedArgs, {signal, palId})
-      : handler.execute(parsedArgs, {palId}));
+        const toolContext = signal
+      ? {signal, palId}
+      : palId !== undefined
+      ? {palId}
+      : undefined;
+    const toolResult = await (toolContext
+      ? handler.execute(parsedArgs, toolContext)
+      : handler.execute(parsedArgs));
     return {
       callId,
       toolName: fnName,
