@@ -1,7 +1,7 @@
 import {appSchema, tableSchema} from '@nozbe/watermelondb';
 
 export default appSchema({
-  version: 8,
+  version: 9,
   tables: [
     tableSchema({
       name: 'chat_sessions',
@@ -129,6 +129,30 @@ export default appSchema({
         {name: 'greeting', type: 'string', isOptional: true}, // JSON stringified Pal['greeting']
         {name: 'created_at', type: 'number'},
         {name: 'updated_at', type: 'number'},
+      ],
+    }),
+    // Очередь фактов (v9). Журнал того, что произошло на устройстве и должно уехать на сервер.
+    // Строки не удаляются и не правятся, кроме служебных полей (status, attempts, last_error, sent_at).
+    tableSchema({
+      name: 'outbox_events',
+      columns: [
+        {name: 'event_id', type: 'string', isIndexed: true},
+        {name: 'name', type: 'string', isIndexed: true},
+        {name: 'seq', type: 'number', isIndexed: true},
+        {name: 'occurred_at', type: 'number'},
+        {name: 'recorded_at', type: 'number'},
+        {name: 'payload', type: 'string'}, // JSON, единственный источник правды о содержимом
+        {name: 'tenant_id', type: 'string'},
+        {name: 'space_id', type: 'string'},
+        {name: 'device_id', type: 'string'},
+        {name: 'actor_id', type: 'string'},
+        {name: 'app_version', type: 'string'},
+        {name: 'schema_version', type: 'number'},
+        {name: 'status', type: 'string', isIndexed: true}, // pending | sent | rejected | conflict | dead
+        {name: 'attempts', type: 'number'},
+        {name: 'last_error', type: 'string', isOptional: true},
+        {name: 'sent_at', type: 'number', isOptional: true},
+        {name: 'created_at', type: 'number'},
       ],
     }),
   ],

@@ -153,5 +153,33 @@ export default schemaMigrations({
         }),
       ],
     },
+    // Migration to version 9: очередь фактов (outbox_events)
+    {
+      toVersion: 9,
+      steps: [
+        createTable({
+          name: 'outbox_events',
+          columns: [
+            {name: 'event_id', type: 'string', isIndexed: true},
+            {name: 'name', type: 'string', isIndexed: true},
+            {name: 'seq', type: 'number', isIndexed: true},
+            {name: 'occurred_at', type: 'number'},
+            {name: 'recorded_at', type: 'number'},
+            {name: 'payload', type: 'string'},
+            {name: 'tenant_id', type: 'string'},
+            {name: 'space_id', type: 'string'},
+            {name: 'device_id', type: 'string'},
+            {name: 'actor_id', type: 'string'},
+            {name: 'app_version', type: 'string'},
+            {name: 'schema_version', type: 'number'},
+            {name: 'status', type: 'string', isIndexed: true},
+            {name: 'attempts', type: 'number'},
+            {name: 'last_error', type: 'string', isOptional: true},
+            {name: 'sent_at', type: 'number', isOptional: true},
+            {name: 'created_at', type: 'number'},
+          ],
+        }),
+      ],
+    },
   ],
 });
